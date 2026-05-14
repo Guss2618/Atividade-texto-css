@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade estilização texto</title>
+
+<style>
+.titulo{
+    text-align: center;
+    margin-top: 5%;
+    font-size: 60px;
+}
+
+.texto{
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    word-spacing: 6px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 5%;
+    color: #ea07ffb6;
+}
+
+.minecraft{
+    width: 500px;
+    height: 300px;
+    object-fit: cover;
+
+    border: 3px solid black;
+    border-radius: 30px;
+    display: block;
+    margin: 0 auto;
+}
+
+.minecraft:hover{
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.div-b{
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.trocar-texto{
+    height: 50px;
+    width: 120px;
+    background-color: #f08306;
+    border: 1px solid black;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.trocar-texto:hover{
+    transform: scale(1.05);
+    transition: 0.3s;
+    background-color: #c04106;
+}
+</style>
+</head>
+
+<body>
+
+    <h1 class="titulo">Titulo</h1>
+
+    <p id="inicial-text" class="texto">
+        Texto teste para modificar o texto
+    </p>
+
+    <img id="styleImg" class="minecraft" src="minecraft.jpg" alt="minecraft">
+
+    <div class="div-b">
+        <button class="trocar-texto" onclick="mudarTexto()">
+            Trocar texto
+        </button>
+    </div>
+
+<script>
+let ativo = false;
+
+let originalText = document.getElementById("inicial-text").innerText;
+let originalImage = "minecraft.jpg";
+
+function mudarTexto(){
+
+    let text = document.getElementById("inicial-text");
+    let styleImg = document.getElementById("styleImg");
+
+    if(!ativo){
+        text.innerText = "Aqui conseguimos ver um exemplo claro dessa alteração";
+        styleImg.src = "minecraft2.png";
+        ativo = true;
+    } else {
+        text.innerText = originalText;
+        styleImg.src = originalImage;
+        ativo = false;
+    }
+}
+</script>
+
+</body>
+</html>
